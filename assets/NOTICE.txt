@@ -1,0 +1,62 @@
+AgroVG | Image credits and dataset terms
+========================================
+
+AgroVG project page
+https://sauryeo.github.io/AgroVG/
+https://huggingface.co/datasets/sauryrs/AgroVG
+
+The AgroVG authors release their original queries, annotation schema, split
+information and benchmark metadata under CC BY 4.0. See LICENSE.txt and
+https://creativecommons.org/licenses/by/4.0/
+
+Photographs and source annotations retain their original terms. The gallery
+shows 20 test examples for noncommercial academic use. Each example links
+to its source and shows its AgroVG query ID. A browser layer displays boxes
+or masks. Viewers can hide the layer to see the photograph alone. The card
+layout may display part of a photograph. The file names below identify the
+examples in assets/examples/.
+
+Tree canopies | t1-0134, t1-0675, t1-0939
+Dumortier, Annotated tree crown bounding boxes in urban/rural environment
+(2025). WebP previews and thumbnails.
+https://zenodo.org/records/15155081
+CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+
+Wheat | t1-0603, t1-1267
+David et al., Global Wheat Head Dataset 2021 (2021).
+WebP previews and thumbnails.
+https://zenodo.org/records/5092309
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+Apples | t1-0960
+Häni, Roy and Isler, MinneApple (2019).
+The WebP preview and thumbnail carry the same license as the source.
+https://conservancy.umn.edu/handle/11299/206575
+CC BY-NC-SA 3.0 US  https://creativecommons.org/licenses/by-nc-sa/3.0/us/
+
+Blueberries and peaches | t2-0127, t2-0138, t2-0153, t2-0501, t2-0513,
+t2-0523, t2-0644
+Wang et al., MegaFruits, version 2.
+WebP previews, thumbnails and display masks carry the same license as the source.
+https://www.kaggle.com/datasets/mmwang0/megafruits
+CC BY-NC-SA 4.0  https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Insect pests | t1-0332, t1-0742
+Wu et al., IP102: A Large-Scale Benchmark Dataset for Insect Pest Recognition
+(CVPR 2019). WebP previews and thumbnails for academic illustration.
+Academic use only. See the source terms for other uses.
+https://github.com/xpwu95/IP102#license
+
+Plant disease | t1-0434, t1-0805, t2-0201, t2-0559, t2-0600
+Wei, PlantSeg: A Large-Scale In-the-wild Dataset for Plant Disease
+Segmentation (2024). The gallery loads the original JPEGs from the local
+dataset release and displays annotations separately.
+https://zenodo.org/records/13762907
+CC BY-NC-ND 4.0  https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+Cover photograph
+Michał Bielejewski, Golden hour sunlight over a vast wheat field, Unsplash.
+See covers/credits.txt for the photograph and license links.
+
+The complete benchmark includes additional sources. See source_licenses.json
+for their citations and terms. Check the original source before reuse.

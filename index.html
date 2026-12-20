@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgroVG · Agricultural Visual Grounding</title>
+  <meta name="description" content="AgroVG is an agricultural visual grounding benchmark with 10,071 image–query pairs. Explore annotated examples and compare zero-shot results for bounding boxes and masks.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://sauryeo.github.io/AgroVG/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AgroVG · Agricultural Visual Grounding">
+  <meta property="og:url" content="https://sauryeo.github.io/AgroVG/">
+  <meta property="og:description" content="Explore 10,071 image–query pairs and compare 26 model configurations on agricultural box and mask grounding.">
+  <meta property="og:image" content="https://sauryeo.github.io/AgroVG/assets/covers/sunset.jpg">
+  <meta property="og:image:alt" content="A wheat field at sunset">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/covers/sunset.jpg" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assets/data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner wide">
+      <a class="brand" href="#overview" aria-label="AgroVG home"><img src="assets/mark.svg" alt="" width="34" height="34">AgroVG</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#overview" aria-current="location">OVERVIEW</a>
+        <a href="#benchmark">BENCHMARK</a>
+        <a href="#examples">EXAMPLES</a>
+        <a href="#leaderboard">LEADERBOARD</a>
+        <a href="#citation">CITATION</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="menu" class="icon-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i data-icon="menu"></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section id="overview" aria-labelledby="title">
+      <div class="hero">
+        <div class="panorama" aria-hidden="true"></div>
+        <h1 id="title"><span class="project-name">Agro<span>VG</span></span><span class="title-line">A Large-Scale <span class="keep">Multi-Source</span> Benchmark for<br> Agricultural Visual Grounding</span></h1>
+        <div class="authors" aria-label="Authors">
+          <div><span>Haocheng Li<sup>1</sup></span><span>Juepeng Zheng<sup>2,6,†</sup></span><span>Zenghao Yang<sup>3</sup></span><span>Kaiqi Du<sup>1</sup></span></div>
+          <div><span>Guilong Xiao<sup>1</sup></span><span>Gengmeng Pu<sup>1</sup></span><span>Haohuan Fu<sup>4,6</sup></span><span>Jianxi Huang<sup>1,5,†</sup></span></div>
+        </div>
+        <div class="affiliations">
+          <div><span><sup>1</sup><span>China Agricultural University</span></span><span><sup>2</sup><span>Sun Yat-sen University</span></span><span><sup>3</sup><span>Tianjin University</span></span></div>
+          <div><span><sup>4</sup><span>Tsinghua University</span></span><span><sup>5</sup><span>Southwest Jiaotong University</span></span><span><sup>6</sup><span>National Supercomputing Center in Shenzhen</span></span></div>
+          <span class="corresponding">† Corresponding authors</span>
+        </div>
+        <div class="resources">
+          <a class="resource primary" href="https://arxiv.org/abs/2605.22034" target="_blank" rel="noopener noreferrer"><i data-icon="arxiv"></i>arXiv</a>
+          <a class="resource" href="https://github.com/sauryeo/AgroVG" target="_blank" rel="noopener noreferrer"><i data-icon="github"></i>GitHub</a>
+          <a class="resource" href="https://huggingface.co/datasets/sauryrs/AgroVG" target="_blank" rel="noopener noreferrer"><i data-icon="database"></i><span>Dataset</span></a>
+          <a class="resource" href="#citation"><i data-icon="quote"></i>BibTeX</a>
+        </div>
+      </div>
+      <div class="showcase wrap" role="region" aria-label="Featured examples" aria-roledescription="carousel">
+        <div class="slides" id="slides">
+          <div class="slide-track" id="slideTrack"></div>
+        </div>
+        <button class="carousel-btn prev" type="button" id="slidePrev" aria-label="Previous examples"><i data-icon="left"></i></button>
+        <button class="carousel-btn next" type="button" id="slideNext" aria-label="Next examples"><i data-icon="right"></i></button>
+        <div class="slide-controls">
+          <div class="dots" id="dots"></div>
+          <button type="button" class="motion-control" id="slideMotion" aria-label="Pause scrolling" aria-controls="slides"><i data-icon="pause"></i></button>
+        </div>
+      </div>
+      <div class="stats wrap">
+        <div><strong>10,071</strong><span>Image–query pairs</span></div>
+        <div><strong>10</strong><span>Source datasets</span></div>
+        <div><strong>6</strong><span>Target families</span></div>
+        <div><strong>2</strong><span>Grounding tasks</span></div>
+        <div><strong>26</strong><span>Model configurations</span></div>
+      </div>
+    </section>
+
+    <section id="benchmark" class="section wrap intro" aria-labelledby="benchmarkTitle">
+      <div>
+        <h2 id="benchmarkTitle">The benchmark</h2>
+        <p>An orchard image may contain dozens of apples. The query “the 3 largest apples” selects just three. AgroVG links each query to specific annotated objects so we can test whether a model finds every match and returns an empty output when none qualify.</p>
+        <p>T1 matches individual boxes across crops and weeds, fruit, wheat heads, pests, plant diseases and tree canopies. T2 measures the union of the selected masks for crops and weeds, fruit and plant diseases.</p>
+      </div>
+      <div class="distribution">
+        <h3>Queries by target count</h3>
+        <div class="legend"><span>Single target</span><span>Multiple targets</span><span>Target absent</span></div>
+        <div id="bars"></div>
+        <small>Dev and test combined. Select a segment to explore its examples.</small>
+      </div>
+      <details class="source-detail">
+        <summary><i data-icon="database"></i><span>Construction, source datasets and splits</span><i data-icon="down"></i></summary>
+        <ol class="diagram" role="list" aria-label="How we built AgroVG">
+          <li><strong>Unify annotations</strong><span>Map objects from ten datasets to a common format.</span></li>
+          <li><strong>Sample images</strong><span>Balance sources, target families and object densities.</span></li>
+          <li><strong>Review and split</strong><span>Experts check images and annotations before we assign development and test splits.</span></li>
+          <li><strong>Generate queries</strong><span>Link each query to its target objects or an empty set.</span></li>
+        </ol>
+        <p>Counts refer to image–query pairs. Each source name links to its dataset.</p>
+        <div class="board-frame"><div class="scroll-table" tabindex="0" role="region" aria-label="Dataset sources">
+          <table id="sources"></table>
+        </div></div>
+      </details>
+    </section>
+
+    <section id="examples" class="section tint" aria-labelledby="examplesTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <div><h2 id="examplesTitle">Interactive examples</h2>
+          <p>Switch between the original image and its ground truth in 10 examples per task.</p></div>
+          <div class="switch" id="galleryTask" role="group" aria-label="Example task"></div>
+        </div>
+        <div class="filters">
+          <label class="select"><i data-icon="layers"></i><select id="family" aria-label="Scene family"></select><i data-icon="down"></i></label>
+          <label class="select"><i data-icon="scan"></i><select id="regime" aria-label="Query type"></select><i data-icon="down"></i></label>
+          <div class="paging">
+            <span id="caseNumber" aria-live="polite"></span>
+            <button type="button" class="icon-btn" id="casePrev" aria-label="Previous example"><i data-icon="left"></i></button>
+            <button type="button" class="icon-btn" id="caseNext" aria-label="Next example"><i data-icon="right"></i></button>
+          </div>
+        </div>
+        <div class="example">
+          <div id="viewer">
+            <div id="stage"></div>
+            <button type="button" class="on-photo" id="enlarge" aria-label="Expand image"><i data-icon="expand"></i></button>
+          </div>
+          <div class="case-panel">
+            <div class="meta" id="caseMeta"></div>
+            <div id="caseQuery" lang="en"></div>
+            <div id="gtText"></div>
+            <div id="overlayControls"></div>
+            <div class="case-source" id="caseSource"></div>
+          </div>
+        </div>
+        <div class="filmstrip" id="filmstrip" aria-label="Example thumbnails"></div>
+      </div>
+    </section>
+
+    <section id="leaderboard" class="section wrap" aria-labelledby="boardTitle">
+      <div class="section-head">
+        <div><h2 id="boardTitle">Leaderboard</h2><p id="boardSummary"></p></div>
+        <div class="switch" id="boardTask" role="group" aria-label="Leaderboard task"></div>
+      </div>
+      <div class="filters board-tools">
+        <label class="select"><i data-icon="layers"></i><select id="boardView" aria-label="Result breakdown"></select><i data-icon="down"></i></label>
+        <label class="select"><i data-icon="filter"></i><select id="category" aria-label="Model category"></select><i data-icon="down"></i></label>
+        <label class="search"><i data-icon="search"></i><input id="findModel" type="search" placeholder="Search models" autocomplete="off" aria-label="Search models"></label>
+      </div>
+      <p id="familyInfo" hidden></p>
+      <div class="mobile-hint">Swipe to see more metrics. Tap a heading to sort.</div>
+      <div class="board-frame">
+        <div class="scroll-table" tabindex="0" role="region" aria-labelledby="boardTitle">
+          <table id="scores"><thead></thead><tbody></tbody></table>
+        </div>
+        <div id="noModels" hidden><span>No models match your filters.</span> <button type="button" id="reset">Clear filters</button></div>
+      </div>
+      <div class="board-note"><p id="boardCount" aria-live="polite"></p><span>Green marks each column’s best score.</span></div>
+    </section>
+
+    <section id="citation" class="section tint" aria-labelledby="citeTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <div><h2 id="citeTitle">Citation</h2><p>If you use AgroVG in your research, please cite our ICLR 2027 paper.</p></div>
+          <button class="tool primary" type="button" id="copy"><i data-icon="copy"></i><span>Copy BibTeX</span></button>
+        </div>
+        <pre tabindex="0"><code id="bib">@inproceedings{li2027agrovg,
+  title     = {{AgroVG}: A Large-Scale Multi-Source Benchmark for Agricultural Visual Grounding},
+  author    = {Li, Haocheng and Zheng, Juepeng and Yang, Zenghao and Du, Kaiqi and
+               Xiao, Guilong and Pu, Gengmeng and Fu, Haohuan and Huang, Jianxi},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year      = {2027}
+}</code></pre>
+        <div id="copyStatus" role="status"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#overview"><img src="assets/mark.svg" alt="" width="28" height="28">AgroVG</a>
+    <div>
+      <a href="assets/NOTICE.txt" target="_blank" rel="noopener">Image credits &amp; licenses</a>
+      <a href="assets/source_licenses.json" target="_blank" rel="noopener">Dataset sources</a>
+      <a href="#overview">Back to top</a>
+    </div>
+    <small class="photo-line">Cover photograph by <a href="https://unsplash.com/photos/golden-hour-sunlight-over-a-vast-wheat-field-z-SJgyXI8rs" target="_blank" rel="noopener noreferrer">Michał Bielejewski / Unsplash</a></small>
+  </footer>
+  <dialog id="lightbox" aria-labelledby="lightTitle">
+    <div class="light-head"><strong id="lightTitle"></strong><button class="icon-btn" id="close" type="button" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div id="large"></div><div id="lightControls"></div>
+  </dialog>
+  <noscript>Enable JavaScript to explore AgroVG examples and results.</noscript>
+</body>
+</html>
