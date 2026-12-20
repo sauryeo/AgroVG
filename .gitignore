@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environments and secrets
+.env
+.env.*
+*.key
+*.pem
+
+# OS/editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Local data, weights, and generated outputs
+/reference/
+/AgroVG-reference-*.zip
+data/
+weights/
+checkpoints/
+outputs/
+results/
+predictions/
+work_dirs/
+wandb/
+
+# Hugging Face / model caches
+.cache/
+hf_cache/
+
+# Locally cloned third-party runtimes. Keep only the README with source URLs.
+external_repos/
+t1/mllm/models/deepseek_vl2/
+t1/mmdet_grounding/mmdet/
+t2/segmllm/third_party/*
+!t2/segmllm/third_party/README.md
+
+# Large model files
+*.bin
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Temporary evaluation artifacts
+*.tmp
+*.log

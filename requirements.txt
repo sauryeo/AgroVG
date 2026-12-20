@@ -1,0 +1,15 @@
+numpy
+pillow
+tqdm
+opencv-python
+scipy
+scikit-image
+torch
+torchvision
+transformers
+accelerate
+requests
+openai
+
+# Install MMDetection/MMCV/MMEngine separately following OpenMMLab's
+# version-specific instructions when using t1/mmdet_grounding.
