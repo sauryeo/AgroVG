@@ -4,7 +4,7 @@
 
 🎉 **Accepted at ICLR 2027** · The Fifteenth International Conference on Learning Representations
 
-[Paper](https://arxiv.org/abs/2605.22034) · [Dataset](https://huggingface.co/datasets/sauryrs/AgroVG) · [BibTeX](AgroVG.bib) · [Evaluation protocol](docs/evaluation.md)
+[Project page](https://sauryeo.github.io/AgroVG/) · [Paper](https://arxiv.org/abs/2605.22034) · [Dataset](https://huggingface.co/datasets/sauryrs/AgroVG) · [BibTeX](AgroVG.bib) · [Evaluation protocol](docs/evaluation.md)
 
 AgroVG evaluates whether a model can locate every agricultural target requested by a query and return an empty prediction when none matches. It contains 10,071 image–query pairs from ten datasets. Both tasks cover single-target, multi-target and target-absent queries.
 
