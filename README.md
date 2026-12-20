@@ -83,8 +83,6 @@ If you use AgroVG in your research, please cite our paper.
 }
 ```
 
-[Download BibTeX](AgroVG.bib)
-
 ## Licenses
 
 The [MIT license](LICENSE) covers the original AgroVG code. Third-party code retains its own terms, including the [MMDetection license](t1/mmdet_grounding/LICENSE). See the dataset distribution for source-specific data terms.
