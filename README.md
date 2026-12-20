@@ -69,6 +69,22 @@ This checks 156 entries at four decimal places. T1 is rescored from predicted bo
 
 Inference dependencies vary by model. Use the individual runner guides for checkpoints and external repositories. Keep API keys in local environment variables. Run the CPU tests with `python -m unittest discover -s tests`.
 
-## Citation and licenses
+## Citation
 
-Please cite [AgroVG](AgroVG.bib) when using this benchmark. The [MIT license](LICENSE) covers the original AgroVG code. Third-party code retains its own terms, including the [MMDetection license](t1/mmdet_grounding/LICENSE). See the dataset distribution for source-specific data terms.
+If you use AgroVG in your research, please cite our paper.
+
+```bibtex
+@inproceedings{li2027agrovg,
+  title     = {{AgroVG}: A Large-Scale Multi-Source Benchmark for Agricultural Visual Grounding},
+  author    = {Li, Haocheng and Zheng, Juepeng and Yang, Zenghao and Du, Kaiqi and
+               Xiao, Guilong and Pu, Gengmeng and Fu, Haohuan and Huang, Jianxi},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year      = {2027}
+}
+```
+
+[Download BibTeX](AgroVG.bib)
+
+## Licenses
+
+The [MIT license](LICENSE) covers the original AgroVG code. Third-party code retains its own terms, including the [MMDetection license](t1/mmdet_grounding/LICENSE). See the dataset distribution for source-specific data terms.
