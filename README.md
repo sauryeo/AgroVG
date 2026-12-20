@@ -2,7 +2,7 @@
 
 **A Large-Scale Multi-Source Benchmark for Agricultural Visual Grounding**
 
-**Accepted at ICLR 2027** · The Fifteenth International Conference on Learning Representations
+🎉 **Accepted at ICLR 2027** · The Fifteenth International Conference on Learning Representations
 
 [Paper](https://arxiv.org/abs/2605.22034) · [Dataset](https://huggingface.co/datasets/sauryrs/AgroVG) · [BibTeX](AgroVG.bib) · [Evaluation protocol](docs/evaluation.md)
 
